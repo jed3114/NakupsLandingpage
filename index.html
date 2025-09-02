@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nakups Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="logo.gif" alt="3D Logo" />
+      <h1>Nakups Home</h1>
+    </div>
+    <nav>
+      <a href="#cars">Cars</a>
+      <a href="#houses">Houses</a>
+      <a href="#rentals">Rentals</a>
+      <a href="#contact">Contact</a>
+      <button id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Luxury Cars & Homes in the Philippines</h2>
+    <p>Experience elegance with Nakups Home. Inspired by Solaire luxury.</p>
+    <input type="text" id="searchBox" placeholder="Search cars or houses..." />
+  </section>
+
+  <!-- Cars Section -->
+  <section id="cars" class="products">
+    <h2>Cars (2010–2025)</h2>
+    <div class="tabs">
+      <button class="tabBtn active" data-brand="Toyota">Toyota</button>
+      <button class="tabBtn" data-brand="Mitsubishi">Mitsubishi</button>
+      <button class="tabBtn" data-brand="Honda">Honda</button>
+      <button class="tabBtn" data-brand="Ford">Ford</button>
+    </div>
+    <div class="yearFilter">
+      <label for="yearSelect">Filter by Year: </label>
+      <select id="yearSelect">
+        <option value="all">All</option>
+      </select>
+    </div>
+    <div id="carGrid" class="grid"></div>
+  </section>
+
+  <!-- Houses Section -->
+  <section id="houses" class="products">
+    <h2>Featured Houses for Sale</h2>
+    <div class="grid">
+      <div class="card" data-name="Quezon City House" data-price="5200000">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/42/Philippine_house.jpg" alt="Quezon City House">
+        <h3>Modern House in Quezon City</h3>
+        <p>₱5,200,000 - 3BR, 2T&B, garage, near schools & malls.</p>
+        <button class="addCart">Add to Cart</button>
+      </div>
+      <div class="card" data-name="Cebu Beach House" data-price="12000000">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Beach_house_in_Cebu.jpg" alt="Cebu Beach House">
+        <h3>Beach House in Cebu</h3>
+        <p>₱12,000,000 - Beachfront, 4BR, modern design.</p>
+        <button class="addCart">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rentals Section -->
+  <section id="rentals" class="products">
+    <h2>Houses for Rent (Like Airbnb)</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/25/Traditional_house_in_Bohol.jpg" alt="Bohol Rental">
+        <h3>Bohol Traditional House</h3>
+        <p>₱3,000 / night - 2BR, near Chocolate Hills.</p>
+        <button class="rentBtn" data-name="Bohol Traditional House">Book Now</button>
+      </div>
+      <div class="card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/57/Modern_house_in_Manila.jpg" alt="Manila Condo">
+        <h3>Modern Condo in Manila</h3>
+        <p>₱4,500 / night - 1BR, city view.</p>
+        <button class="rentBtn" data-name="Modern Condo in Manila">Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Form Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modalContent">
+      <span id="closeModal">&times;</span>
+      <h2>Book Rental</h2>
+      <form id="bookingForm">
+        <label>Name:</label>
+        <input type="text" required>
+        <label>Email:</label>
+        <input type="email" required>
+        <label>Check-in:</label>
+        <input type="date" required>
+        <label>Check-out:</label>
+        <input type="date" required>
+        <label>Guests:</label>
+        <input type="number" min="1" value="1" required>
+        <input type="hidden" id="rentalName">
+        <button type="submit">Submit Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>© 2025 Nakups Home. All Rights Reserved.</p>
+    <p>Email: info@nakupshome.com | Phone: +63 912 345 6789</p>
+  </footer>
+
+  <!-- Shopping Cart Sidebar -->
+  <div id="cartSidebar">
+    <h2>🛒 Shopping Cart</h2>
+    <ul id="cartItems"></ul>
+    <p id="cartTotal">Total: ₱0</p>
+    <button id="checkoutBtn">Checkout</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
